@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // 360° tiles: public to read, uploaded from the console or gcloud only
+    match /panoramas/{path=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /site_visits/{employeeUid}/{fileName} {
+      allow read, write: if true;
+    }
+  }
+}
