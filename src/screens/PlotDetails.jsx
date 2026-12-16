@@ -254,7 +254,7 @@ export default function PlotViewSheet({ plot, mapId, mapName, user, hideStatus =
             )}
 
             {/* Collapsible corner coordinates */}
-            <details
+            {/* <details
               style={{
                 background: SOFT, border: `1px solid ${HAIR}`,
                 borderRadius: 11, padding: "10px 13px",
@@ -288,7 +288,7 @@ export default function PlotViewSheet({ plot, mapId, mapName, user, hideStatus =
                   </div>
                 ))}
               </div>
-            </details>
+            </details> */}
           </div>
 
           {/* Footer actions */}
