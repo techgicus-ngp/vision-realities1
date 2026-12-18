@@ -767,7 +767,7 @@ const ROAD_MAX = 2.8;     // was 2.8
 const ROAD_FONT_BOOST = 0;
 
 /* ── plot colour by status: the whole plot block takes the colour ──
-   Booked green, Reserved blue, Hold orange. Available (and anything not
+   Booked green, Reserved yellow, Hold orange. Available (and anything not
    listed, such as part payment) keeps the plain plot colour.
    Token / Agreement / Sold count as Booked (green). */
 const STATUS_FILL = {
@@ -775,7 +775,7 @@ const STATUS_FILL = {
   token: '#6FBF94',
   agreement: '#6FBF94',
   sold: '#6FBF94',
-  reserved: '#8DB8E8',
+  reserved: '#FFEA00',
   hold: '#F2A66B',
 };
 const plotStatusFill = (status, name) => {

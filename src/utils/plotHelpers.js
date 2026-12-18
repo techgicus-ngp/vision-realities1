@@ -340,7 +340,7 @@ export const AC = {
 export const STATUS_LEGEND = [
   { label: 'Available', color: null,      keys: ['available', ''] },   // no colour: plain plot
   { label: 'Booked',    color: '#6FBF94', keys: ['booked', 'token', 'agreement', 'sold'] },
-  { label: 'Reserved',  color: '#8DB8E8', keys: ['reserved'] },
+  { label: 'Reserved',  color: '#FFEA00', keys: ['reserved'] },
   { label: 'Hold',      color: '#F2A66B', keys: ['hold'] },
 ];
 
