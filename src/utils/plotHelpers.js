@@ -323,7 +323,7 @@ export const AC = {
   roadFill: '#15181D',
   openSpaceFill: '#6E9B3E',
   openSpaceBorder: '#54782F',
-  amenityFill: '#3E86C4',
+  amenityFill: '#DFB694',
   amenityBorder: '#2F679A',
   utilityFill: '#4E6A8C',
   utilityBorder: '#3B5169',
