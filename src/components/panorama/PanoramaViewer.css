@@ -140,12 +140,10 @@
 .pano-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: translate 160ms ease; }
 [aria-checked='true'] > .pano-switch { background: #22A559; }
 [aria-checked='true'] > .pano-switch::after { translate: 12px 0; }
-.pano-key { display: flex; gap: 12px; overflow: hidden; max-width: 240px; transition: max-width 400ms ease, opacity 250ms ease, visibility 400ms; }
+.pano-key { display: flex; gap: 12px; overflow: hidden; max-width: 560px; transition: max-width 400ms ease, opacity 250ms ease, visibility 400ms; }
 .pano-legend button + .pano-key > :first-child { margin-left: 14px; }
 .pano-key span { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .pano-key i { width: 11px; height: 11px; border-radius: 3px; }
-.pano-key .is-free { background: #2FBF6B; }
-.pano-key .is-taken { background: #E5484D; }
 /* phones and tablets: the colour key folds away and only the switch stays */
 @media (max-width: 1180px), (pointer: coarse) {
   .pano-legend.is-away .pano-key { max-width: 0; opacity: 0; visibility: hidden; }
