@@ -952,7 +952,8 @@ export default function PlanContent({
             <Shape
               key={f.i}
               d={pathById[f.i]}
-              plotName={isPlot ? f.name : undefined}
+              // plotName={isPlot ? f.name : undefined}
+              plotName={isPlot || f.kind === 'amenity' ? f.name : undefined}
               fill={fill}
               stroke={isSel ? '#E9C6F2' : k.stroke}
               strokeWidth={isSel ? SEL_STROKE : PLOT_STROKE}

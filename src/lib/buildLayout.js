@@ -111,7 +111,8 @@ export function buildLayout(docs, mapMeta = {}) {
     features,
     plots,
     sorted: [...features].sort((a, b) => DRAW_ORDER[a.kind] - DRAW_ORDER[b.kind]),
-    byName: new Map(plots.map((f) => [f.name, f])),
+    // byName: new Map(plots.map((f) => [f.name, f])),
+    byName: new Map(features.filter((f) => f.kind === 'plot' || f.kind === 'amenity').map((f) => [f.name, f])),
     bounds,
     layoutBoundary,
     meta: {
