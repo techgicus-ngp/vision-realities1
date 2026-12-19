@@ -678,15 +678,6 @@
 //   const { toLL, toDraw, bounds } = layout;
 
 //   const plots = useMemo(() => [...layout.byName.values()], [layout]);
-  const filterPlots = useMemo(() => {
-    void status; // f.doc is updated in place when Firestore status/rlStatus changes
-    return [...layout.byName.values()];
-  }, [layout, status]);
-
-  const filterHits = useMemo(
-    () => applyFilters(filterPlots, appliedFilters),
-    [filterPlots, appliedFilters],
-  );
 
 //   /* Screen edges that are spoken for — the details panel, and anything
 //      else sitting over the map. Broken apart and re-assembled because a
