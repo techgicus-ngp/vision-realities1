@@ -361,14 +361,28 @@ export function isLightColor(hex) {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.6;
 }
 
-// RL ("approval") status is stored in the plot's `contactPhone` field.
+// RL ("approval") status comes from `rlStatus` (falling back to legacy `contactPhone`).
 export function rlStatusOf(plot) {
-  const v = (plot.contactPhone ?? '').trim().toLowerCase();
-  return ['approved', 'pending', 'rejected'].includes(v) ? v : 'pending';
+  if (typeof plot?.rlStatus === 'boolean') return plot.rlStatus ? 'approved' : 'pending';
+  const raw = String(plot?.rlStatus ?? '').trim() || String(plot?.contactPhone ?? '').trim();
+  const v = raw.toLowerCase();
+  if (v === 'approved' || v === 'rl approved' || v === 'true') return 'approved';
+  if (v === 'rejected') return 'rejected';
+  if (v === 'not approved' || v === 'not_approved' || v === 'unapproved') return 'not_approved';
+  return 'pending';
 }
-export const rlLabel = (p) => ({ approved: 'Approved', rejected: 'Rejected', pending: 'Pending' })[rlStatusOf(p)];
-export const rlColor = (p) =>
-  ({ approved: AC.rlApproved, rejected: '#A9543F', pending: AC.rlPending })[rlStatusOf(p)];
+export const rlLabel = (p) => ({
+  approved: 'Approved',
+  rejected: 'Rejected',
+  not_approved: 'Not Approved',
+  pending: 'Pending',
+})[rlStatusOf(p)];
+export const rlColor = (p) => ({
+  approved: AC.rlApproved,
+  rejected: '#A9543F',
+  not_approved: AC.rlPending,
+  pending: AC.rlPending,
+})[rlStatusOf(p)];
 
 // ── Kind helpers ──────────────────────────────────────────────────────────
 export const isAmenitySpaceTitle = (p) => {

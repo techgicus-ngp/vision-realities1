@@ -1,4 +1,4 @@
-import { is12mRoadPlot, normalizeStatus } from '../utils/plotHelpers';
+import { is12mRoadPlot, normalizeStatus, rlStatusOf as rawRlStatusOf } from '../utils/plotHelpers';
 
 /**
  * Filtering, kept away from the panel so the map and the search box can
@@ -69,11 +69,9 @@ export const cornerOf = (f) => {
 
 export const statusOf = (f) => normalizeStatus(docOf(f).status || '');
 
-/* RL ("approval") status lives in the plot's contactPhone field. */
+/* RL ("approval") status lives in `rlStatus` (with legacy `contactPhone` fallback). */
 export const rlStatusOf = (f) => (
-  String(docOf(f).contactPhone || '').trim().toLowerCase() === 'approved'
-    ? 'Approved'
-    : 'Not Approved'
+  rawRlStatusOf(docOf(f)) === 'approved' ? 'Approved' : 'Not Approved'
 );
 
 /* ---------------------------------------------------------------

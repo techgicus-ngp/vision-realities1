@@ -107,7 +107,8 @@ export function plotFromDoc(data, id = null) {
     center: data.center ? toLatLng(data.center) : { lat: 0, lng: 0 },
     labelPosition: data.labelPosition ? toLatLng(data.labelPosition) : null,
     ownerName: data.ownerName ?? '',
-    contactPhone: data.contactPhone ?? '', // doubles as the "RL status" field
+    contactPhone: data.contactPhone ?? '', // legacy fallback for RL status
+    rlStatus: data.rlStatus ?? '',
     contactEmail: data.contactEmail ?? '',
     notes: data.notes ?? '',
     image: data.image ?? '', // optional picture URL for open spaces

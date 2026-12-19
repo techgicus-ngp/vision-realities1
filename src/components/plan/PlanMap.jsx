@@ -16,7 +16,7 @@
 // import { clamp } from '../../lib/units';
 // import { quadMatrix } from '../../lib/matrix';
 // import { pathWithHoles } from '../../lib/geometry';
-// import { EMPTY_FILTERS } from '../../lib/filters';
+// import { EMPTY_FILTERS, applyFilters } from '../../lib/filters';
 // import {
 //   ACCENT, CANVAS, HAIR, LIFT_H, MAX_TILT, MONO, SANS,
 //   SEL_STROKE, SELECTED_FILL, WALL_EDGE, WALL_FILL,
@@ -678,6 +678,15 @@
 //   const { toLL, toDraw, bounds } = layout;
 
 //   const plots = useMemo(() => [...layout.byName.values()], [layout]);
+  const filterPlots = useMemo(() => {
+    void status; // f.doc is updated in place when Firestore status/rlStatus changes
+    return [...layout.byName.values()];
+  }, [layout, status]);
+
+  const filterHits = useMemo(
+    () => applyFilters(filterPlots, appliedFilters),
+    [filterPlots, appliedFilters],
+  );
 
 //   /* Screen edges that are spoken for — the details panel, and anything
 //      else sitting over the map. Broken apart and re-assembled because a
@@ -2935,7 +2944,7 @@
 // import { clamp } from '../../lib/units';
 // import { quadMatrix } from '../../lib/matrix';
 // import { pathWithHoles } from '../../lib/geometry';
-// import { EMPTY_FILTERS } from '../../lib/filters';
+// import { EMPTY_FILTERS, applyFilters } from '../../lib/filters';
 // import {
 //   ACCENT, CANVAS, HAIR, LIFT_H, MAX_TILT, MONO,
 //   SEL_STROKE, SELECTED_FILL, WALL_EDGE, WALL_FILL,
@@ -4764,7 +4773,7 @@ import { GOOGLE_MAP_STYLE_ID, PAD, MAX_SHEET } from '../../config/site';
 import { clamp } from '../../lib/units';
 import { quadMatrix } from '../../lib/matrix';
 import { pathWithHoles } from '../../lib/geometry';
-import { EMPTY_FILTERS } from '../../lib/filters';
+import { EMPTY_FILTERS, applyFilters } from '../../lib/filters';
 import {
   ACCENT, CANVAS, HAIR, LIFT_H, MAX_TILT, MONO,
   SEL_STROKE, SELECTED_FILL, WALL_EDGE, WALL_FILL,
@@ -5094,7 +5103,7 @@ export default function PlanMap({
 
   const [showFilters, setShowFilters] = useState(false);
   const [draft, setDraft] = useState(EMPTY_FILTERS);
-  const [filterHits, setFilterHits] = useState(null);
+  const [appliedFilters, setAppliedFilters] = useState(EMPTY_FILTERS);
 
   const [turned, setTurned] = useState(false);
   const [nativeSpin, setNativeSpin] = useState(false);
@@ -5119,6 +5128,15 @@ export default function PlanMap({
   const { toLL, toDraw, bounds } = layout;
 
   const plots = useMemo(() => [...layout.byName.values()], [layout]);
+  const filterPlots = useMemo(() => {
+    void status; // f.doc is updated in place when Firestore status/rlStatus changes
+    return [...layout.byName.values()];
+  }, [layout, status]);
+
+  const filterHits = useMemo(
+    () => applyFilters(filterPlots, appliedFilters),
+    [filterPlots, appliedFilters],
+  );
 
   /* Screen edges that are spoken for — broken apart so an inline
      `reserve={{ right: 340 }}` doesn't re-aim on every render. */
@@ -5139,7 +5157,7 @@ export default function PlanMap({
   }, [matches, filterHits]);
 
   const onApplyFilters = useCallback((hits, next) => {
-    setFilterHits(hits);
+    setAppliedFilters(next);
     setDraft(next);
     setShowFilters(false);
     if (hits && selRef.current && !hits.has(selRef.current)) onSelect(null);
@@ -6549,7 +6567,7 @@ export default function PlanMap({
 
       {showFilters && (
         <FilterPanel
-          plots={plots}
+          plots={filterPlots}
           filters={draft}
           onApply={onApplyFilters}
           onClose={() => setShowFilters(false)}
