@@ -2531,17 +2531,16 @@ export default function MapViewerScreen({ publicView = false }) {
   const { pathname, search, state: navState } = useLocation();
   const toast = useToast();
 
-  // Status view: ON = plots coloured by sale status. The public share view
-  // never has it. The choice is remembered on this device.
+  // Status view: ON = plots coloured by sale status. The choice is remembered
+  // on this device.
   const [showStatus, setShowStatus] = useState(() => {
-    if (publicView) return false;
     try {
       return localStorage.getItem(STATUS_KEY) !== "0";
     } catch {
       return true;
     }
   });
-  const hideStatus = publicView || !showStatus;
+  const hideStatus = !showStatus;
 
   const [mapDoc, setMapDoc] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -2587,15 +2586,8 @@ export default function MapViewerScreen({ publicView = false }) {
   }, []);
 
   const plots = useMemo(
-    () =>
-      (mapDoc?.plots ?? []).map((raw) => {
-        const p = plotFromDoc(raw);
-        // the public share view never reveals sale status
-        return publicView && p.type === "plot"
-          ? { ...p, status: "Available" }
-          : p;
-      }),
-    [mapDoc, publicView],
+    () => (mapDoc?.plots ?? []).map((raw) => plotFromDoc(raw)),
+    [mapDoc],
   );
 
   /* ── the drawable plan ── */
@@ -2871,8 +2863,7 @@ export default function MapViewerScreen({ publicView = false }) {
       {/* ── Selected plot inspector ── */}
       {selectedPlot && (
         <PlotViewSheet
-          // staff keep the real status, so a quotation still shows it with the switch off
-          plot={publicView ? { ...selectedPlot, status: "" } : selectedPlot}
+          plot={selectedPlot}
           mapId={mapId}
           mapName={mapDoc?.name ?? ""}
           user={viewer}
@@ -2889,7 +2880,7 @@ export default function MapViewerScreen({ publicView = false }) {
             layout={layout}
             status={status}
             showStatus={!hideStatus}
-            onToggleStatus={publicView ? undefined : toggleStatus}
+            onToggleStatus={toggleStatus}
             selected={selectedName}
             onSelect={onSelect}
             reserve={reserveFor(vw)}

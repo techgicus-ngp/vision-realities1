@@ -37,7 +37,7 @@ export default function App() {
         element={<Protected>{user && isGuest(user) ? <GuestHome /> : <EmployeeHome />}</Protected>}
       />
       <Route path="/map/:mapId" element={<Protected><MapViewerScreen /></Protected>} />
-      {/* Public, read-only layout (target of the Share button) — no login, sale status hidden */}
+      {/* Public, read-only layout (target of the Share button) — no login */}
       <Route path="/share/:mapId" element={<MapViewerScreen publicView />} />
       {/* QUOTATIONS — disabled for this client for now
       <Route path="/quotations/new" element={<Protected><CreateQuotationScreen /></Protected>} />
