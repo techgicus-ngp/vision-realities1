@@ -1,0 +1,49 @@
+/* Landmarks on the 360° photo (LandmarkLayer) */
+.pano-marks { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+
+/* each mark is a zero-size point on the ground */
+.pano-mark { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.pano-mark-stem {
+  position: absolute; left: -1px; bottom: 0; width: 2px; height: var(--stem, 44px);
+  background: linear-gradient(to top, rgb(255 255 255 / 0.15), var(--mark) 45%, #fff);
+}
+.pano-mark-dot {
+  position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; box-sizing: border-box;
+  border: 2.5px solid #fff; border-radius: 50%; background: var(--mark);
+  box-shadow: 0 0 0 0 var(--mark); animation: pano-pulse 2s ease-out infinite;
+}
+.pano-mark-card {
+  position: absolute; left: 0; bottom: var(--stem, 44px); translate: -50% 0;
+  display: flex; align-items: center; gap: 9px; width: max-content;
+  padding: 6px 15px 6px 6px; border-radius: 999px;
+  background: rgb(251 249 244 / 0.96); color: #1B1C19;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.25);
+}
+/* the small pointer where the card meets its stem */
+.pano-mark-card::after {
+  content: ''; position: absolute; left: 50%; top: 100%; translate: -50% 0;
+  border: 6px solid transparent; border-top-color: rgb(251 249 244 / 0.96); border-bottom: 0;
+}
+.pano-mark-icon {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px;
+  border-radius: 50%; background: var(--mark);
+}
+.pano-mark-icon svg {
+  width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.pano-mark-text { display: flex; flex-direction: column; white-space: nowrap; line-height: 1.25; }
+.pano-mark-text b { font-size: 13px; font-weight: 700; letter-spacing: -0.1px; }
+.pano-mark-text small { font-size: 11px; font-weight: 600; color: var(--mark); }
+
+@media (max-width: 640px) {
+  .pano-mark-card { gap: 6px; padding: 4px 10px 4px 4px; }
+  .pano-mark-icon { width: 24px; height: 24px; }
+  .pano-mark-icon svg { width: 14px; height: 14px; }
+  .pano-mark-text b { font-size: 11px; }
+  .pano-mark-text small { font-size: 9.5px; }
+  /* phones: nothing looping, to keep turning smooth */
+  .pano-mark-dot { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pano-mark-dot { animation: none; } }
+@keyframes pano-pulse { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
